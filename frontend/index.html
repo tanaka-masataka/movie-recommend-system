@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Movie Recommender</title>
+</head>
+
+<body>
+
+<h1>映画推薦システム</h1>
+
+<input id="movie" placeholder="Toy Story (1995)">
+<button onclick="recommend()">おすすめ映画</button>
+
+<ul id="result"></ul>
+
+<script>
+
+async function recommend(){
+
+console.log("button clicked")
+
+const movie = document.getElementById("movie").value
+
+const response = await fetch(
+`http://127.0.0.1:8000/recommend?movie=${movie}`
+)
+
+const data = await response.json()
+
+const result = document.getElementById("result")
+
+result.innerHTML = ""
+
+data.recommendations.forEach(m=>{
+const li = document.createElement("li")
+li.textContent = m
+result.appendChild(li)
+})
+
+}
+
+</script>
+
+</body>
+</html>
